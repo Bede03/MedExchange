@@ -1,0 +1,36 @@
+# Frontend Build Environment
+.next
+.nuxt
+dist
+build
+*.local
+*.log
+
+# Dependencies
+node_modules
+.npm
+.yarn/cache
+.yarn/install-state.gz
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Testing
+coverage
+.nyc_output
+
+# Misc
+*.pid
+*.seed
+*.pid.lock
+pnpm-debug.log*
