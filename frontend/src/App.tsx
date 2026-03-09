@@ -25,6 +25,16 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   return <>{children}</>
 }
 
+function DefaultRoute() {
+  const { user, loading } = useAuth()
+
+  if (loading) {
+    return <div className="flex items-center justify-center h-screen">Loading...</div>
+  }
+
+  return <Navigate to={user ? '/dashboard' : '/login'} replace />
+}
+
 function AppRoutes() {
   return (
     <Routes>
@@ -90,8 +100,9 @@ function AppRoutes() {
         }
       />
 
-      {/* Redirect root to dashboard */}
-      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+      {/* Default / catch-all */}
+      <Route path="/" element={<DefaultRoute />} />
+      <Route path="*" element={<DefaultRoute />} />
     </Routes>
   )
 }

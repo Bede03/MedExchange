@@ -100,44 +100,37 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   const signup = async (
-    email: string,
-    password: string,
-    fullName: string,
-    hospitalId: string,
-    role: 'clinician' | 'hospital_staff' | 'admin'
-  ) => {
-    try {
-      setAuthState(prev => ({ ...prev, error: null }))
-      
-      const { data: { user }, error: signupError } = await supabase.auth.signUp({
-        email,
-        password
-      })
+  email: string,
+  password: string,
+  fullName: string,
+  hospitalId: string,
+  role: 'clinician' | 'hospital_staff' | 'admin'
+) => {
+  try {
+    setAuthState(prev => ({ ...prev, error: null }))
 
-      if (signupError) throw signupError
-      
-      if (user) {
-        // Create profile
-        const { error: profileError } = await supabase
-          .from('profiles')
-          .insert({
-            id: user.id,
-            full_name: fullName,
-            email,
-            role,
-            hospital_id: hospitalId
-          })
-
-        if (profileError) throw profileError
-      }
-    } catch (error) {
-      setAuthState(prev => ({ 
-        ...prev, 
-        error: (error as Error).message 
-      }))
-      throw error
+      const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            data: {
+              full_name: fullName,
+              hospital_id: hospitalId,
+              role: role
     }
   }
+})
+
+    if (error) throw error
+
+  } catch (error) {
+    setAuthState(prev => ({
+      ...prev,
+      error: (error as Error).message
+    }))
+    throw error
+  }
+}
 
   const logout = async () => {
     try {
